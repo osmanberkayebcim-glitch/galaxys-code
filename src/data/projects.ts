@@ -16,6 +16,8 @@ interface Content {
   need: string[];
   solution: string;
   modules: Item[];
+  /** İsteğe bağlı: online sipariş kanalları bölümü */
+  channels?: { title: string; text: string; names: string[]; points: string[] };
   flow: { t: string; d: string }[];
   security: string[];
   result: string;
@@ -48,8 +50,8 @@ export const projects: Project[] = [
     category: { tr: 'Restoran · POS · SaaS', en: 'Restaurant · POS · SaaS' },
     tagline: { tr: 'Restoranınızı tek ekrandan yönetin', en: 'Run your restaurant from a single screen' },
     summary: {
-      tr: 'QR menüden mutfağa, garsondan kasaya, stoktan kâr raporuna kadar restoranın bütün işleyişini tek panelde birleştiren restoran yönetim platformu.',
-      en: 'A restaurant management platform that brings the whole operation together, from QR menu to kitchen, from waiter to till, from stock to profit reports.',
+      tr: 'QR menüden online siparişe, mutfaktan kasaya, stoktan kâr raporuna kadar restoranın bütün işleyişini tek panelde birleştiren restoran yönetim platformu.',
+      en: 'A restaurant management platform that brings the whole operation together, from QR menu to online orders, from kitchen to till, from stock to profit reports.',
     },
     client: { tr: 'Restoran ve kafe işletmeleri', en: 'Restaurants and cafes' },
     role: { tr: 'Ürün, tasarım ve geliştirme', en: 'Product, design and development' },
@@ -85,6 +87,19 @@ export const projects: Project[] = [
           { icon: 'loop', t: 'Stok ve reçete', d: 'Her satışta malzeme reçeteye göre düşer. Kritik stok, fire, sayım, şubeler arası transfer ve tedarikçi carisi.' },
           { icon: 'chart', t: 'Raporlar ve kârlılık', d: 'Gelir, gider ve kâr; gıda maliyeti, en çok satanlar, saatlik yoğunluk ve personel performansı.' },
         ],
+        channels: {
+          title: 'Online sipariş entegrasyonu',
+          text: 'Yemek platformlarından gelen paket siparişler, masadaki siparişlerle <strong>aynı ekranda</strong> yönetilir. Resmî platform bağlantıları, platformların onay süreçleri tamamlandıkça devreye alınır.',
+          names: ['Yemeksepeti', 'Getir Yemek', 'Trendyol Yemek', 'Migros Yemek'],
+          points: [
+            '<strong>Tek sipariş ekranı:</strong> Gelen siparişler tek listede toplanır, kabul veya ret tek dokunuşla yapılır.',
+            '<strong>Doğrudan mutfağa:</strong> Kabul edilen sipariş ilgili istasyona düşer, hazır olunca kuryeye teslim edilir.',
+            '<strong>Ürün eşleştirme:</strong> Platformdaki ürünler menünüzdeki ürünlerle eşleşir; stok reçeteye göre düşer.',
+            '<strong>Şube bazlı kanallar:</strong> Her şube kendi platform bağlantılarını ayrı yönetir.',
+            '<strong>Gelir takibi:</strong> Platformda ödenen tutar teslimatla birlikte gelire ve raporlara işlenir.',
+            '<strong>Güvenli bağlantı:</strong> Siparişler imzayla doğrulanır; aynı siparişin iki kez düşmesi engellenir.',
+          ],
+        },
         flow: [
           { t: 'Misafir sipariş verir', d: 'Masadaki QR kodu okutur ya da garson siparişi telefonundan girer.' },
           { t: 'Mutfak hazırlar', d: 'Fiş doğru istasyona düşer, ekstra ve notlar görünür, süre işlemeye başlar.' },
@@ -114,6 +129,19 @@ export const projects: Project[] = [
           { icon: 'loop', t: 'Stock and recipes', d: 'Every sale deducts ingredients by recipe. Critical levels, waste, counts, branch transfers and supplier accounts.' },
           { icon: 'chart', t: 'Reports and profit', d: 'Income, expenses and profit, food cost, best sellers, hourly load and staff performance.' },
         ],
+        channels: {
+          title: 'Online ordering integration',
+          text: 'Delivery orders from food platforms are managed on the <strong>same screen</strong> as dine-in orders. Official platform connections go live as each platform completes its approval.',
+          names: ['Yemeksepeti', 'Getir Yemek', 'Trendyol Yemek', 'Migros Yemek'],
+          points: [
+            '<strong>One order screen:</strong> Incoming orders land in a single list and are accepted or rejected with one tap.',
+            '<strong>Straight to the kitchen:</strong> Accepted orders go to the right station and are handed to the courier when ready.',
+            '<strong>Product matching:</strong> Platform items map to your own menu, so stock is deducted by recipe.',
+            '<strong>Channels per branch:</strong> Each branch manages its own platform connections.',
+            '<strong>Revenue tracking:</strong> Amounts prepaid on the platform flow into income and reports on delivery.',
+            '<strong>Secure connection:</strong> Orders are verified by signature, and duplicates are blocked.',
+          ],
+        },
         flow: [
           { t: 'The guest orders', d: 'They scan the QR code on the table, or the waiter enters the order on a phone.' },
           { t: 'The kitchen prepares', d: 'The ticket lands at the right station with extras and notes, and the timer starts.' },

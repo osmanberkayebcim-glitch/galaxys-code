@@ -28,6 +28,7 @@ const i = projects.indexOf(x); const next = projects.length > 1 ? projects[(i + 
       <h2>{d.need}</h2>{c.need.map((p) => <p>{p}</p>)}
       <h2>{d.solution}</h2><p>{c.solution}</p>
       <div class="mods">{c.modules.map((m) => <div class="card" data-spot><Icon name={m.icon} size={24} /><h3>{m.t}</h3><p>{m.d}</p></div>)}</div>
+      {c.channels && <><h2>{c.channels.title}</h2><p set:html={c.channels.text} /><ul class="tags channels">{c.channels.names.map((s) => <li>{s}</li>)}</ul><ul>{c.channels.points.map((s) => <li set:html={s} />)}</ul></>}
       <h2>{d.flow}</h2><ol class="flow">{c.flow.map((f) => <li><strong>{f.t}</strong>{f.d}</li>)}</ol>
       <h2>{d.security}</h2><ul>{c.security.map((s) => <li set:html={s} />)}</ul>
       <h2>{d.tech}</h2><ul class="tags">{x.tech.map((s) => <li>{s}</li>)}</ul>

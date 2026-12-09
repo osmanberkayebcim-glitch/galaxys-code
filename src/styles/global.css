@@ -269,6 +269,7 @@ a:hover > .logo .logo-star { rotate: 360deg; }
 .mods .card p { margin: 0; font-size: 15px; line-height: 1.6; }
 .mods .card h3 { margin: 18px 0 6px; font-size: 19px; color: #fff; }
 .mods .card > .icon { color: var(--orange); }
+.channels li { padding: 8px 18px; border-color: #ff780045; background: #ff780014; color: var(--peach); font-weight: 500; }
 .flow { counter-reset: f; padding: 0; list-style: none; }
 .flow li { position: relative; padding: 0 0 26px 62px; counter-increment: f; }
 .flow li::before { content: '0' counter(f); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #ff780059; border-radius: 50%; background: #0b0b0f; font: 400 12px var(--mono); color: var(--orange); }
