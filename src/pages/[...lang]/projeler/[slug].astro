@@ -17,6 +17,17 @@ const i = projects.indexOf(x); const next = projects.length > 1 ? projects[(i + 
     <Device slug={x.slug} label={x.label} desktop={x.cover.desktop} mobile={x.cover.mobile} alt={x.cover.alt[lang]} eager morph />
   </div></section>
 
+  {c.spot && <section class="sec spot-sec"><div class="wrap"><div class="spot">
+    <div>
+      <Head eyebrow={c.spot.eyebrow} title={c.spot.title} accent={c.spot.accent} text={c.spot.text} />
+      <ol class="flow">{c.spot.steps.map((s) => <li data-reveal><strong>{s.t}</strong><span class="dim">{s.d}</span></li>)}</ol>
+    </div>
+    <div class="spot-ph" data-reveal>
+      <svg class="qr" viewBox="0 0 11 11" aria-hidden="true"><path fill="currentColor" d="M0 0h4v4H0zM1 1v2h2V1zM7 0h4v4H7zM8 1v2h2V1zM0 7h4v4H0zM1 8v2h2V8zM5 0h1v2H5zM5 3h1v1H5zM0 5h2v1H0zM3 5h2v1H3zM6 5h1v1H6zM8 5h1v1H8zM10 5h1v2h-1zM5 6h1v2H5zM7 7h2v1H7zM6 8h1v1H6zM9 8h1v2H9zM5 9h1v2H5zM7 9h1v1H7zM8 10h1v1H8zM10 10h1v1h-1z" fill-rule="evenodd"/></svg>
+      {x.mobile.slice(0, 2).map((s) => <div class="phone"><img src={asset(`projeler/${x.slug}/${s.src}.webp`)} width="520" height="1127" alt={s.alt[lang]} loading="lazy" decoding="async" /></div>)}
+    </div>
+  </div></div></section>}
+
   <section class="sec"><div class="wrap case">
     <aside class="case-side">
       <p class="mono-o">{d.summary}</p>
@@ -28,6 +39,7 @@ const i = projects.indexOf(x); const next = projects.length > 1 ? projects[(i + 
       <h2>{d.need}</h2>{c.need.map((p) => <p>{p}</p>)}
       <h2>{d.solution}</h2><p>{c.solution}</p>
       <div class="mods">{c.modules.map((m) => <div class="card" data-spot><Icon name={m.icon} size={24} /><h3>{m.t}</h3><p>{m.d}</p></div>)}</div>
+      {c.pay && <><h2>{c.pay.title}</h2><p set:html={c.pay.text} /><ul>{c.pay.points.map((s) => <li set:html={s} />)}</ul></>}
       {c.channels && <><h2>{c.channels.title}</h2><p set:html={c.channels.text} /><ul class="tags channels">{c.channels.names.map((s) => <li>{s}</li>)}</ul><ul>{c.channels.points.map((s) => <li set:html={s} />)}</ul></>}
       <h2>{d.flow}</h2><ol class="flow">{c.flow.map((f) => <li><strong>{f.t}</strong>{f.d}</li>)}</ol>
       <h2>{d.security}</h2><ul>{c.security.map((s) => <li set:html={s} />)}</ul>
@@ -36,9 +48,9 @@ const i = projects.indexOf(x); const next = projects.length > 1 ? projects[(i + 
     </div>
   </div></section>
 
-  <section class="sec tight"><div class="wrap">
+  <section class="sec tight"><div class="wrap team">
     <Head eyebrow={d.screens} title={d.mobile} text={d.mobileText} />
-    <div class="phones">{x.mobile.map((s, n) => <figure data-reveal style={`--d:${n * .1}s`}><div class="phone"><img src={asset(`projeler/${x.slug}/${s.src}.webp`)} width="520" height="1127" alt={s.alt[lang]} loading="lazy" decoding="async" /></div><figcaption>{s.caption[lang]}</figcaption></figure>)}</div>
+    <div class="phones">{x.mobile.slice(c.spot ? 2 : 0).map((s, n) => <figure data-reveal style={`--d:${n * .1}s`}><div class="phone"><img src={asset(`projeler/${x.slug}/${s.src}.webp`)} width="520" height="1127" alt={s.alt[lang]} loading="lazy" decoding="async" /></div><figcaption>{s.caption[lang]}</figcaption></figure>)}</div>
     <div class="shots">{x.desktop.map((s) => <figure data-reveal><Device slug={x.slug} label={x.label} desktop={s.src} alt={s.alt[lang]} sizes="(max-width: 719px) 94vw, 590px" /><figcaption>{s.caption[lang]}</figcaption></figure>)}</div>
     <p class="shot-note">{d.note}</p>
     {next && <p style="margin-top:48px"><a class="link" href={url(lang, `projeler/${next.slug}`)}>{next.name}<Icon name="right" size={16} /></a></p>}

@@ -16,6 +16,10 @@ interface Content {
   need: string[];
   solution: string;
   modules: Item[];
+  /** İsteğe bağlı: öne çıkan mobil alan; mobile listesindeki ilk iki görseli kullanır */
+  spot?: { eyebrow: string; title: string; accent: string; text: string; steps: { t: string; d: string }[] };
+  /** İsteğe bağlı: ödeme bölümü */
+  pay?: { title: string; text: string; points: string[] };
   /** İsteğe bağlı: online sipariş kanalları bölümü */
   channels?: { title: string; text: string; names: string[]; points: string[] };
   flow: { t: string; d: string }[];
@@ -57,8 +61,8 @@ export const projects: Project[] = [
     role: { tr: 'Ürün, tasarım ve geliştirme', en: 'Product, design and development' },
     platform: { tr: 'Web · Tablet · Mobil', en: 'Web · Tablet · Mobile' },
     cover: {
-      desktop: 'kasa', mobile: 'm-garson',
-      alt: { tr: 'CosmosPos kasa ekranı: açık adisyonlar, seçili masanın hesabı ve tahsilat alanı', en: 'CosmosPos till screen with open checks, the selected table’s bill and the payment area' },
+      desktop: 'kasa', mobile: 'm-menu',
+      alt: { tr: 'CosmosPos kasa ekranı: açık adisyonlar, seçili masanın hesabı ve tahsilat alanı, telefonda QR menü', en: 'CosmosPos till screen with the selected table’s bill and payment area, and the QR menu on a phone' },
     },
     desktop: [
       { src: 'mutfak', alt: { tr: 'CosmosPos mutfak ekranı, istasyonlara bölünmüş sipariş fişleri', en: 'CosmosPos kitchen screen with tickets split by station' }, caption: { tr: 'Mutfak ekranı: siparişler istasyonlara bölünür, süresi ve notuyla görünür.', en: 'Kitchen screen: orders are split by station, with timers and notes.' } },
@@ -87,10 +91,30 @@ export const projects: Project[] = [
           { icon: 'loop', t: 'Stok ve reçete', d: 'Her satışta malzeme reçeteye göre düşer. Kritik stok, fire, sayım, şubeler arası transfer ve tedarikçi carisi.' },
           { icon: 'chart', t: 'Raporlar ve kârlılık', d: 'Gelir, gider ve kâr; gıda maliyeti, en çok satanlar, saatlik yoğunluk ve personel performansı.' },
         ],
+        spot: {
+          eyebrow: 'QR menü', title: 'Menü masada,', accent: 'sipariş cepte',
+          text: 'Misafir masadaki QR kodu telefonuyla okutur, menü saniyeler içinde açılır. Uygulama indirmek veya üye olmak gerekmez.',
+          steps: [
+            { t: 'Okut', d: 'Her masanın kendine özel QR kodu vardır; sipariş doğru masaya işlenir.' },
+            { t: 'İncele', d: 'Fiyat, porsiyon, içindekiler ve alerjenler tek ekranda.' },
+            { t: 'Sipariş ver', d: 'Ekstra seçer, istemediğini çıkarır, notunu yazar; sipariş mutfağa gider.' },
+            { t: 'Hesabı iste', d: 'Garsonu veya hesabı tek dokunuşla çağırır.' },
+          ],
+        },
+        pay: {
+          title: 'Panel üzerinden ödeme',
+          text: 'Ödemeler ayrı bir programa gerek kalmadan <strong>doğrudan CosmosPos panelinden</strong> alınır. Masayı seçin, yöntemi belirleyin, tahsil edin; adisyon kapanır ve masa boşalır.',
+          points: [
+            '<strong>Nakit, kart ve diğer yöntemler:</strong> Nakitte para üstü hesaplanır; kartla POS cihazından çekilen tutar adisyona işlenir.',
+            '<strong>Hesap bölme:</strong> Tutar kişi sayısına bölünür veya farklı yöntemlerle parça parça ödenir.',
+            '<strong>İndirim, bahşiş ve iade:</strong> Yetkiye bağlı ve gerekçesiyle kayıt altında.',
+            '<strong>Gün sonu:</strong> Bütün tahsilatlar yönteme göre özetlenir, kasa farkı anında görünür.',
+          ],
+        },
         channels: {
           title: 'Online sipariş entegrasyonu',
           text: 'Yemek platformlarından gelen paket siparişler, masadaki siparişlerle <strong>aynı ekranda</strong> yönetilir. Resmî platform bağlantıları, platformların onay süreçleri tamamlandıkça devreye alınır.',
-          names: ['Yemeksepeti', 'Getir Yemek', 'Trendyol Yemek', 'Migros Yemek'],
+          names: ['Yemeksepeti', 'Getir Yemek', 'Uber Eats Trendyol Go', 'Migros Yemek'],
           points: [
             '<strong>Tek sipariş ekranı:</strong> Gelen siparişler tek listede toplanır, kabul veya ret tek dokunuşla yapılır.',
             '<strong>Doğrudan mutfağa:</strong> Kabul edilen sipariş ilgili istasyona düşer, hazır olunca kuryeye teslim edilir.',
@@ -129,10 +153,30 @@ export const projects: Project[] = [
           { icon: 'loop', t: 'Stock and recipes', d: 'Every sale deducts ingredients by recipe. Critical levels, waste, counts, branch transfers and supplier accounts.' },
           { icon: 'chart', t: 'Reports and profit', d: 'Income, expenses and profit, food cost, best sellers, hourly load and staff performance.' },
         ],
+        spot: {
+          eyebrow: 'QR menu', title: 'The menu on the table,', accent: 'the order in hand',
+          text: 'Guests scan the QR code on the table and the menu opens in seconds. No app to install, no account to create.',
+          steps: [
+            { t: 'Scan', d: 'Every table has its own QR code, so orders always reach the right table.' },
+            { t: 'Browse', d: 'Price, portion, ingredients and allergens on one screen.' },
+            { t: 'Order', d: 'Pick extras, leave out ingredients, add a note; the order goes to the kitchen.' },
+            { t: 'Ask for the bill', d: 'Call the waiter or the bill with one tap.' },
+          ],
+        },
+        pay: {
+          title: 'Payments from the panel',
+          text: 'Payments are taken <strong>directly in the CosmosPos panel</strong>, with no separate software. Pick the table, choose the method and collect; the check closes and the table is freed.',
+          points: [
+            '<strong>Cash, card and other methods:</strong> Change is calculated for cash, and card amounts charged on the POS device are recorded on the check.',
+            '<strong>Split bills:</strong> Divide the total by guests or pay in parts with different methods.',
+            '<strong>Discounts, tips and refunds:</strong> Permission based and recorded with a reason.',
+            '<strong>End of day:</strong> All payments summarised by method, with any cash difference shown at once.',
+          ],
+        },
         channels: {
           title: 'Online ordering integration',
           text: 'Delivery orders from food platforms are managed on the <strong>same screen</strong> as dine-in orders. Official platform connections go live as each platform completes its approval.',
-          names: ['Yemeksepeti', 'Getir Yemek', 'Trendyol Yemek', 'Migros Yemek'],
+          names: ['Yemeksepeti', 'Getir Yemek', 'Uber Eats Trendyol Go', 'Migros Yemek'],
           points: [
             '<strong>One order screen:</strong> Incoming orders land in a single list and are accepted or rejected with one tap.',
             '<strong>Straight to the kitchen:</strong> Accepted orders go to the right station and are handed to the courier when ready.',

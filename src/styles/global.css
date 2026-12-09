@@ -276,6 +276,19 @@ a:hover > .logo .logo-star { rotate: 360deg; }
 .flow li:not(:last-child)::after { content: ''; position: absolute; left: 20px; top: 44px; bottom: 4px; width: 1px; background: linear-gradient(var(--orange), var(--violet)); opacity: .5; }
 .prose .flow li + li { margin: 0; }
 .flow strong { display: block; }
+.spot-sec { padding-bottom: 0; }
+.spot { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 40px clamp(32px, 6vw, 96px); padding: clamp(28px, 5vw, 72px); border: 1px solid var(--line); border-radius: 36px; overflow: hidden; background: radial-gradient(50% 70% at 100% 0, #0700ff4d, transparent), radial-gradient(45% 60% at 70% 110%, #ff780038, transparent), #08080cd9; }
+.spot > * { min-width: 0; }
+.spot .title { font-size: clamp(32px, 4.2vw, 54px); }
+.spot .flow { margin: 34px 0 0; }
+.spot .flow li:last-child { padding-bottom: 0; }
+.spot-ph { position: relative; padding: 0 0 4% 16%; max-width: 440px; width: 100%; margin-inline: auto; }
+.spot-ph .phone { width: 72%; z-index: 1; }
+.spot-ph .phone + .phone { position: absolute; z-index: 0; right: 0; top: 11%; width: 58%; opacity: .6; rotate: 7deg; }
+.qr { position: absolute; z-index: 2; left: 0; bottom: 9%; width: 29%; padding: 5%; border-radius: 22px; background: #fff; color: #07070a; box-shadow: 0 30px 70px -20px #000, 0 0 60px -10px #ff780080; rotate: -6deg; }
+.team { display: grid; grid-template-columns: 1fr minmax(0, 1fr); align-items: center; gap: 0 48px; }
+.team .shots, .team .shot-note { grid-column: 1/-1; }
+.team .phones { grid-template-columns: 1fr 1fr; margin-top: 0; }
 .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; margin-top: 44px; }
 figure { margin: 0; }
 .shot-note, figcaption { margin-top: 16px; font-size: 14px; color: var(--dim); }
@@ -470,6 +483,10 @@ a.foot-c:hover { color: var(--peach); }
   .go { width: 46px; margin-top: 30px; }
   .case-top, .case, .shots, .mods { grid-template-columns: minmax(0, 1fr); }
   .case-side { position: static; }
+  .spot, .team { grid-template-columns: minmax(0, 1fr); }
+  .spot { padding: 36px 20px; border-radius: 26px; }
+  .spot-ph { grid-row: 1; max-width: 300px; }
+  .team .phones { margin-top: 36px; }
   .phones { display: flex; gap: 18px; margin: 36px calc(50% - 50vw) 0; padding: 4px 20px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 20px; scrollbar-width: none; }
   .phones figure { flex: 0 0 min(64vw, 260px); scroll-snap-align: start; }
   .phones figure:nth-child(even) { margin-top: 0; }
