@@ -1,13 +1,13 @@
 ---
-// Sarmal galaksi "G" işareti
+// "G" monogramı ve yörüngesindeki gezegen
 interface Props { word?: boolean; id: string }
 const { word = true, id } = Astro.props;
 ---
 <span class="logo">
   <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-    <defs><linearGradient id={id} x1="4" y1="6" x2="44" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#5b54ff"/><stop offset=".45" stop-color="#8f5bff"/><stop offset="1" stop-color="#ff7800"/></linearGradient></defs>
-    <path class="logo-arm" pathLength="1" d="M38.5 10.5A19.5 19.5 0 1 0 43.5 24C43.5 17.5 38.6 13.6 33 13.6 23.4 13.6 15.4 19 15.4 25.2 15.4 30.4 19.6 33.4 24.2 33.4 28.8 33.4 32 30.6 32 27" stroke={`url(#${id})`} stroke-width="4.2" stroke-linecap="round"/>
-    <circle class="logo-star" cx="24.2" cy="24.6" r="3.4" fill={`url(#${id})`}/>
+    <defs><linearGradient id={id} x1="4" y1="6" x2="44" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#4a42ff"/><stop offset=".5" stop-color="#9a5cff"/><stop offset="1" stop-color="#ff7800"/></linearGradient></defs>
+    <path class="logo-arm" d="M38 8.3A21 21 0 1 0 45 24H25.5V30.5H36.6A13.8 13.8 0 1 1 33.2 13.3Z" fill={`url(#${id})`}/>
+    <circle class="logo-star" cx="42.2" cy="14.8" r="3.2" fill="#ff7800"/>
   </svg>
   {word && <span class="logo-word"><b>Galaxy’s</b> Code</span>}
 </span>

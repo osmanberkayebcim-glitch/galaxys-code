@@ -19,7 +19,6 @@ npm run check    # tip denetimi
 | Blog yazıları | `src/content/blog/*.md` |
 | Renkler | `src/styles/global.css` (`:root`) |
 
-`src/data/site.ts` doldurulana kadar iletişim formu bir gelen kutusuna bağlı değildir.
 
 ## Yayın
 

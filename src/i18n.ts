@@ -73,7 +73,7 @@ const tr = {
   },
   blog: { eyebrow: 'Son yazılar', title: 'Yazılım üzerine notlar', all: 'Tüm yazılar', read: 'Devamını oku', min: 'dk okuma', back: 'Tüm yazılar' },
   cta: { eyebrow: 'Bizimle iletişime geçin', title: 'Bir sonraki büyük fikri birlikte inşa edelim', btn: 'İletişime geç' },
-  footer: { head: 'Yolculuğunuza bugün başlayın.', text: 'Güvenli, hızlı ve ölçeklenebilir yazılımlar geliştiren stüdyo.', menu: 'Menü', services: 'Hizmetler', contact: 'İletişim', write: 'Bize yazın', privacy: 'Gizlilik', rights: 'Tüm hakları saklıdır.', top: 'Başa dön' },
+  footer: { head: 'Yolculuğunuza bugün başlayın.', text: 'Güvenli, hızlı ve ölçeklenebilir yazılımlar geliştiren stüdyo.', menu: 'Menü', services: 'Hizmetler', office: 'Denizli Ofisi', contact: 'İletişim', write: 'Bize yazın', privacy: 'Gizlilik', rights: 'Tüm hakları saklıdır.', top: 'Başa dön' },
   aboutPage: {
     title: 'Tek ekip,', g: 'büyük yörünge.',
     text: 'Galaxy’s Code; tasarımcı, geliştirici ve güvenlik bakışını aynı masada buluşturan bir yazılım stüdyosudur.',
@@ -168,7 +168,7 @@ const en: typeof tr = {
   },
   blog: tr.blog,
   cta: { eyebrow: 'Get in touch', title: "Let's build the next big idea together", btn: 'Contact us' },
-  footer: { head: 'Start your journey today.', text: 'A studio building secure, fast and scalable software.', menu: 'Menu', services: 'Services', contact: 'Contact', write: 'Write to us', privacy: 'Privacy', rights: 'All rights reserved.', top: 'Back to top' },
+  footer: { head: 'Start your journey today.', text: 'A studio building secure, fast and scalable software.', menu: 'Menu', services: 'Services', office: 'Denizli Office', contact: 'Contact', write: 'Write to us', privacy: 'Privacy', rights: 'All rights reserved.', top: 'Back to top' },
   aboutPage: {
     title: 'One team,', g: 'big orbit.',
     text: 'Galaxy’s Code is a software studio that brings design, engineering and security thinking to the same table.',
