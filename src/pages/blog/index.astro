@@ -1,0 +1,4 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Posts from '../../components/Posts.astro'; import Cta from '../../components/Cta.astro'; import { dict } from '../../i18n'; const b = dict.tr.blog;
+---
+<Base page="blog" alt="" title="Blog"><section class="page-top"><div class="wrap"><Head eyebrow="Blog" title={b.title} text="Yazılım, güvenlik ve otomasyon üzerine kısa ve uygulanabilir yazılar." h1 /></div></section><section class="sec tight"><div class="wrap"><Posts level={2} /></div></section><Cta lang="tr" /></Base>

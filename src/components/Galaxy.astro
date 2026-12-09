@@ -1,0 +1,16 @@
+---
+const orbits = [
+  { inset: 0, dur: 56, rev: true, chips: [['PostgreSQL', 140], ['Pentest', 330]] },
+  { inset: 12, dur: 38, rev: false, chips: [['.NET', 20], ['TypeScript', 230]] },
+  { inset: 24, dur: 26, rev: false, chips: [['AI', 300]] },
+] as const;
+---
+<div class="galaxy" aria-hidden="true" data-galaxy>
+  <div class="gx-glow"></div>
+  <canvas></canvas>
+  <div class="gx-core"></div>
+  {orbits.map((o) => <div class="orbit" style={`inset:${o.inset}%;--dur:${o.dur}s;--dir:${o.rev ? 'reverse' : 'normal'};--cdir:${o.rev ? 'normal' : 'reverse'}`}>
+    <div class="spin"><i class="sat"></i>{o.rev && <i class="sat2"></i>}
+      {o.chips.map(([n, a]) => <div class="chip-arm" style={`transform:rotate(${a}deg)`}><div style={`transform:rotate(${-a}deg)`}><span class="unspin"><span class="chip">{n}</span></span></div></div>)}
+    </div></div>)}
+</div>

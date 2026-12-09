@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content'; import Icon from './Icon.astro'; import { asset, dict } from '../i18n';
+const { limit, level = 3 } = Astro.props as { limit?: number; level?: 2 | 3 }; const b = dict.tr.blog; const H = `h${level}` as 'h2';
+const posts = (await getCollection('blog')).sort((a, z) => +z.data.date - +a.data.date).slice(0, limit);
+---
+<div class="posts">{posts.map((p, i) => <article class="card post" data-spot data-reveal style={`--d:${i * 0.08}s`}>
+  <p class="meta"><span class="tag">{p.data.category}</span><span>{p.data.date.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</span><span>{p.data.minutes} {b.min}</span></p>
+  <H class="card-t"><a class="stretch" href={asset(`blog/${p.id}/`)}>{p.data.title}</a></H><p>{p.data.summary}</p>
+  <span class="link" aria-hidden="true">{b.read}<Icon name="right" size={16} /></span>
+</article>)}</div>

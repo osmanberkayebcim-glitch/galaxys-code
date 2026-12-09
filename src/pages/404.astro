@@ -1,0 +1,4 @@
+---
+import Base from '../layouts/Base.astro'; import { dict, url } from '../i18n'; const n = dict.tr.nf;
+---
+<Base title="404" page="404" alt="" noindex><section class="nf"><div class="wrap"><p class="nf-n grad" aria-hidden="true">404</p><h1 class="title">{n.title}</h1><p class="lead">{n.text}</p><a class="btn btn-white btn-lg" href={url('tr')}>{n.btn}</a></div></section></Base>

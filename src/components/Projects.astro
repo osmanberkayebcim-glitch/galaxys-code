@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro'; import { projects } from '../data/projects'; import { dict, url, asset, type Lang } from '../i18n';
+const { lang, limit, level = 3 } = Astro.props as { lang: Lang; limit?: number; level?: 2 | 3 };
+const p = dict[lang].projects; const list = projects.slice(0, limit); const H = `h${level}` as 'h2';
+---
+{list.length ? (
+  <div class="proj-grid">{list.map((x) => (
+    <article class="proj" data-reveal>
+      <div class="win"><div class="win-bar"><i></i><i></i><i></i>{x.url && <span>{x.url.replace(/^https?:\/\//, '')}</span>}</div>{x.image && <img src={asset(x.image)} alt={x.name} loading="lazy" />}</div>
+      <p class="mono-o">{x.category}</p><H class="card-t">{x.name}</H><p class="dim">{x.summary[lang]}</p>
+      {x.url && <a class="link" href={x.url} target="_blank" rel="noopener">{p.visit}<Icon name="arrow" size={15} /></a>}
+    </article>))}
+  </div>
+) : (
+  <div class="empty" data-reveal>
+    <div class="ghosts" aria-hidden="true">
+      {[0, 1, 2].map((i) => <div class={`win ghost g${i}`}><div class="win-bar"><i></i><i></i><i></i><span></span></div><div class="sk"><b></b><b></b><b></b><div><u></u><u></u><u></u></div></div></div>)}
+    </div>
+    <div class="empty-in">
+      <span class="pill"><span class="ping"></span>{p.emptyTag}</span>
+      <H class="empty-t">{p.emptyTitle}</H><p>{p.emptyText}</p>
+      <a class="btn btn-grad" href={url(lang, 'iletisim')} data-magnetic>{p.cta}<Icon name="arrow" /></a>
+    </div>
+  </div>
+)}

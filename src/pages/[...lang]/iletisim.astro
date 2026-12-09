@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Icon from '../../components/Icon.astro'; import { dict, langPaths, url, services, type Lang } from '../../i18n';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang }; const t = dict[lang];
+import { site } from '../../data/site'; const c = t.contact;
+---
+<Base lang={lang} page="iletisim" title={t.nav.iletisim} desc={c.text}>
+  <section class="page-top"><div class="wrap"><Head eyebrow={t.cta.eyebrow} title={c.title} accent={c.g} text={c.text} h1 /></div></section>
+  <section class="sec tight"><div class="wrap contact">
+    <form class="glow form" novalidate data-contact data-msgs={JSON.stringify({ ...c.err, sending: c.sending, ok: c.ok, fail: c.fail, mail: c.mail, wa: c.wa, copy: c.copy, nocopy: c.nocopy, brief: c.brief, briefNote: c.briefNote })} data-endpoint={site.formEndpoint} data-email={site.email} data-wa={site.whatsapp} data-reveal>
+      <p class="brief-note" data-brief hidden></p>
+      <div class="two-f">
+        <div class="field"><label for="f-name">{c.name}</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name" /><p class="err" id="e-name"></p></div>
+        <div class="field"><label for="f-email">{c.email}</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="e-email" /><p class="err" id="e-email"></p></div>
+      </div>
+      <div class="field"><label for="f-topic">{c.topic}</label><select id="f-topic" name="topic"><option value="">{c.pick}</option>{services.map((s) => <option>{s[lang][0]}</option>)}<option>{c.other}</option></select></div>
+      <div class="field"><label for="f-msg">{c.msg}</label><textarea id="f-msg" name="message" rows="6" required placeholder={c.msgPh} aria-describedby="e-message"></textarea><p class="err" id="e-message"></p></div>
+      <div class="form-end"><button class="btn btn-grad btn-lg" type="submit">{c.send}<Icon name="arrow" /></button><p class="dim sm">{c.privacy} <a href={url(lang, 'gizlilik')}>{t.footer.privacy}</a></p></div>
+      <p class="status" role="status" data-status></p>
+    </form>
+    <aside data-reveal style="--d:.1s">
+      <h2 class="card-t">{c.nextTitle}</h2>
+      <ol class="nexts">{c.next.map((n, i) => <li><span class="mono-o">0{i + 1}</span>{n}</li>)}</ol>
+      {site.email && <a class="foot-c" href={`mailto:${site.email}`}><Icon name="mail" />{site.email}</a>}
+      {site.phone && <a class="foot-c" href={`tel:${site.phone.replace(/\s/g, '')}`}><Icon name="tel" />{site.phone}</a>}
+      {site.address && <p class="foot-c"><Icon name="pin" />{site.address}</p>}
+    </aside>
+  </div></section>
+</Base>

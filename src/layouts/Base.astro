@@ -1,0 +1,43 @@
+---
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/space-grotesk/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import 'lenis/dist/lenis.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro'; import Footer from '../components/Footer.astro'; import Logo from '../components/Logo.astro';
+import { dict, asset, url, type Lang } from '../i18n';
+interface Props { lang?: Lang; page?: string; title?: string; desc?: string; alt?: string; noindex?: boolean }
+const { lang = 'tr', page = '', title, desc, alt, noindex } = Astro.props;
+const t = dict[lang]; const full = title ? `${title} | Galaxy's Code` : `Galaxy's Code | ${t.tagline}`;
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : undefined);
+const canonical = abs(Astro.url.pathname); const d = desc ?? t.desc;
+---
+<!doctype html>
+<html lang={lang} id="top">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{full}</title><meta name="description" content={d} /><meta name="theme-color" content="#050507" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" /><link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
+    <meta property="og:type" content="website" /><meta property="og:site_name" content="Galaxy's Code" /><meta property="og:title" content={full} /><meta property="og:description" content={d} /><meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_US'} /><meta name="twitter:card" content="summary_large_image" />
+    {canonical && <><link rel="canonical" href={canonical} /><meta property="og:url" content={canonical} /><meta property="og:image" content={abs(asset('og.png'))} /></>}
+    {canonical && alt === undefined && !noindex && <><link rel="alternate" hreflang="tr" href={abs(url('tr', page))} /><link rel="alternate" hreflang="en" href={abs(url('en', page))} /></>}
+    <script is:inline>
+      (function (h) {
+        h.classList.add('js');
+        // Ana betik yüklenemezse içerik görünür kalsın
+        setTimeout(function () { if (!window.__gc) h.classList.remove('js'); }, 4000);
+        try { if (!sessionStorage.getItem('gc-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { h.classList.add('intro'); sessionStorage.setItem('gc-intro', '1'); } } catch (e) {}
+      })(document.documentElement);
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <div class="loader" aria-hidden="true"><Logo id="lg-l" word={false} /></div>
+    <canvas class="stars" data-stars aria-hidden="true"></canvas>
+    <Header lang={lang} page={page} alt={alt} />
+    <main id="main"><slot /></main>
+    <Footer lang={lang} />
+    <script>import '../scripts/main';</script>
+  </body>
+</html>

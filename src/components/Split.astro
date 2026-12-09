@@ -1,0 +1,7 @@
+---
+// Kelime kelime açılan başlık. "accent" verilen kısım degrade renk alır.
+interface Props { text: string; accent?: string; start?: number }
+const { text, accent, start = 0 } = Astro.props;
+const words = [...text.split(' ').map((w) => [w, false] as const), ...(accent ? accent.split(' ').map((w) => [w, true] as const) : [])];
+---
+<>{words.map(([w, a], i) => <><span class="w"><span class:list={['wi', a && 'grad']} style={`--i:${i + start}`}>{w}</span></span>{i < words.length - 1 && ' '}</>)}</>

@@ -1,0 +1,26 @@
+---
+import Logo from './Logo.astro'; import Icon from './Icon.astro';
+import { dict, url, services, type Lang } from '../i18n'; import { site } from '../data/site';
+const { lang } = Astro.props as { lang: Lang };
+const t = dict[lang]; const f = t.footer;
+const soc = Object.entries(site.social).filter(([, v]) => v);
+---
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand"><Logo id="lg-f" /><p class="foot-head">{f.head}</p><p class="dim">{f.text}</p>
+        {soc.length > 0 && <div class="soc">{soc.map(([k, v]) => <a href={v} rel="noopener" target="_blank">{k}</a>)}</div>}
+      </div>
+      <nav aria-label={f.menu}><h2>{f.menu}</h2>{Object.entries(t.nav).map(([k, l]) => <a href={url(lang, k)}>{l}</a>)}</nav>
+      <nav aria-label={f.services}><h2>{f.services}</h2>{services.slice(0, 6).map((s) => <a href={`${url(lang, 'hizmetler')}#${s.id}`}>{s[lang][0]}</a>)}</nav>
+      <div><h2>{f.contact}</h2>
+        {site.address && <p class="foot-c"><Icon name="pin" />{site.address}</p>}
+        {site.phone && <a class="foot-c" href={`tel:${site.phone.replace(/\s/g, '')}`}><Icon name="tel" />{site.phone}</a>}
+        {site.email && <a class="foot-c" href={`mailto:${site.email}`}><Icon name="mail" />{site.email}</a>}
+        <a class="foot-c strong" href={url(lang, 'iletisim')}>{f.write}<Icon name="arrow" size={15} /></a>
+      </div>
+    </div>
+    <p class="wordmark" aria-hidden="true"><span>GALAXY’S CODE</span></p>
+    <div class="foot-end"><span>© {new Date().getFullYear()} Galaxy’s Code. {f.rights}</span><span class="foot-links"><a href={url(lang, 'gizlilik')}>{f.privacy}</a><a href="#top">{f.top} ↑</a></span></div>
+  </div>
+</footer>

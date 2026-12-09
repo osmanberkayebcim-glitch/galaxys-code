@@ -1,0 +1,20 @@
+---
+const paths: Record<string, string> = {
+  arrow: '<path d="M7 17 17 7M8 7h9v9"/>', right: '<path d="M5 12h14m-6-6 6 6-6 6"/>', down: '<path d="M12 5v14m6-6-6 6-6-6"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/>',
+  code: '<path d="m8 8-4 4 4 4m8-8 4 4-4 4M13.5 5l-3 14"/>', phone: '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>',
+  shield: '<path d="M12 3 5 6v5.5c0 4.4 2.9 7.8 7 9.5 4.1-1.7 7-5.1 7-9.5V6z"/><path d="m9 12 2.2 2.2L15 10"/>',
+  spark: '<path d="M12 3c.8 5 3.2 7.8 9 9-5.8 1.2-8.2 4-9 9-.8-5-3.2-7.8-9-9 5.8-1.2 8.2-4 9-9z"/>',
+  loop: '<path d="M20 11a8 8 0 0 0-14.5-4L3 9.5M3 4v5.5h5.5M4 13a8 8 0 0 0 14.5 4l2.5-2.5M21 20v-5.5h-5.5"/>',
+  cloud: '<path d="M7 18.500a4.500 4.500 0 0 1-.4-9A6 6 0 0 1 18 11a3.800 3.800 0 0 1-.5 7.500z"/>',
+  lock: '<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v1.500"/>',
+  eye: '<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>',
+  chart: '<path d="M4 4v16h16M8 16v-4m4 4V8m4 8v-6"/>', bulb: '<path d="M9 17h6m-5 3.500h4M8.500 14.500a6 6 0 1 1 7 0c-.6.5-.5 1.200-.5 2.500H9c0-1.300.1-2-.5-2.500z"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.500 9 5 9-5M3 16.800l9 5 9-5"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.500 8 6 8-6"/>', tel: '<path d="M6 3h3l1.500 5L8 9.500a12 12 0 0 0 6 6l1.500-2.500 5 1.500v3a2 2 0 0 1-2.200 2A17 17 0 0 1 4 5.200 2 2 0 0 1 6 3z"/>',
+  pin: '<path d="M12 21s7-6.500 7-11.500a7 7 0 0 0-14 0C5 14.500 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>',
+};
+const { name, size = 18 } = Astro.props as { name: string; size?: number };
+---
+<svg class="icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={paths[name]} />

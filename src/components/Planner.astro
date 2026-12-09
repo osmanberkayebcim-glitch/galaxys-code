@@ -1,0 +1,15 @@
+---
+import Head from './Head.astro'; import Icon from './Icon.astro'; import Logo from './Logo.astro'; import { dict, url, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang }; const p = dict[lang].planner;
+---
+<section class="sec"><div class="wrap plan-grid">
+  <div><Head eyebrow={p.eyebrow} title={p.a} accent={p.g} text={p.text} />
+    <ul class="points" data-reveal>{p.points.map((x) => <li><Icon name="check" />{x}</li>)}</ul>
+  </div>
+  <form class="glow plan" data-planner data-hint={p.hint} data-done={p.done} data-ready={p.ready} data-draft={p.draft} action={url(lang, 'iletisim')} data-reveal>
+    <div class="plan-top"><Logo id="lg-p" word={false} /><div><strong>{p.card}</strong><small>{p.sub}</small></div><span class="badge" data-badge>{p.draft}</span></div>
+    <div class="plan-prog"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="rg"><stop stop-color="#5b54ff"/><stop offset="1" stop-color="#ff7800"/></linearGradient></defs><circle cx="50" cy="50" r="43"/><circle class="ring-v" cx="50" cy="50" r="43" pathLength="100"/></svg><b data-pct>%0</b></div><div><span class="eyebrow plain">{p.progress}</span><p data-hint-out aria-live="polite">{p.hint}</p></div></div>
+    {p.rows.map((r, i) => <fieldset class="q"><legend><span>0{i + 1}</span>{r.l}</legend><div class="opts">{r.o.map((o) => <label><input type="radio" name={r.k} value={o} data-label={r.l} /><span>{o}</span></label>)}</div><i class="q-bar"></i></fieldset>)}
+    <button class="btn btn-grad plan-go" type="submit" disabled>{p.cta}<Icon name="arrow" /></button>
+  </form>
+</div></section>

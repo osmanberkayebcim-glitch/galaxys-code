@@ -1,0 +1,11 @@
+---
+import Split from './Split.astro';
+interface Props { eyebrow: string; title: string; accent?: string; text?: string; center?: boolean; h1?: boolean }
+const { eyebrow, title, accent, text, center, h1 } = Astro.props;
+const H = h1 ? 'h1' : 'h2';
+---
+<div class:list={['head', center && 'center']}>
+  <p class="eyebrow" data-reveal>{eyebrow}</p>
+  <H class:list={['title', h1 && 'title-xl']} data-split><Split text={title} accent={accent} /></H>
+  {text && <p class="lead" data-reveal style="--d:.15s">{text}</p>}
+</div>

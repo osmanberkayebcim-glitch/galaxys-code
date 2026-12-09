@@ -1,0 +1,11 @@
+---
+import Head from './Head.astro'; import { dict, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang }; const p = dict[lang].process;
+---
+<section class="sec"><div class="wrap">
+  <Head eyebrow={p.eyebrow} title={p.title} center />
+  <div class="steps" data-steps>
+    <span class="rail" aria-hidden="true"><i></i></span>
+    <ol>{p.steps.map((s, i) => <li data-reveal><span class="mono-o">0{i + 1}</span><h3>{s.t}</h3><p class="dim">{s.d}</p></li>)}</ol>
+  </div>
+</div></section>

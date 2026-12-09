@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro'; import { services, url, type Lang } from '../i18n';
+const { lang, full = false } = Astro.props as { lang: Lang; full?: boolean };
+const list = full ? services : services.slice(0, 6);
+const H = full ? 'h2' : 'h3';
+---
+<div class="bento">
+  {list.map((s, i) => { const [n, d, li] = s[lang]; return (
+    <article class="card" id={full ? s.id : undefined} data-spot data-reveal style={`--d:${(i % 2) * 0.08}s`}>
+      <span class="num">{String(i + 1).padStart(2, '0')}</span>
+      <span class="ico"><Icon name={s.icon} size={24} /></span>
+      <H class="card-t">{full ? n : <a class="stretch" href={`${url(lang, 'hizmetler')}#${s.id}`}>{n}</a>}</H>
+      <p>{d}</p>
+      {full && <ul class="tags">{li.map((x) => <li>{x}</li>)}</ul>}
+    </article>); })}
+</div>

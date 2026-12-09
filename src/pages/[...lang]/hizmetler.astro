@@ -1,0 +1,10 @@
+---
+import Services from '../../components/Services.astro'; import Process from '../../components/Process.astro'; import Cta from '../../components/Cta.astro'; import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import { dict, langPaths, type Lang } from '../../i18n';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang }; const t = dict[lang];
+---
+<Base lang={lang} page="hizmetler" title={t.nav.hizmetler} desc={t.services.text}>
+  <section class="page-top"><div class="wrap"><Head eyebrow={t.services.eyebrow} title={t.services.title} text={t.services.text} h1 /></div></section>
+  <section class="sec tight"><div class="wrap"><Services lang={lang} full /></div></section>
+  <Process lang={lang} /><Cta lang={lang} />
+</Base>

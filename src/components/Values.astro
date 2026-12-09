@@ -1,0 +1,10 @@
+---
+import Icon from './Icon.astro'; import { dict, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang }; const vm = dict[lang].vm;
+---
+<section class="sec"><div class="wrap two">
+  {vm.map((v, i) => <article class="glow vm" data-reveal style={`--d:${i * 0.1}s`}>
+    <span class="pill"><Icon name={i ? 'target' : 'eye'} size={14} />{v.tag}</span>
+    <h2>{v.a} <span class="grad">{v.g}</span></h2><p class="dim">{v.t}</p>
+  </article>)}
+</div></section>

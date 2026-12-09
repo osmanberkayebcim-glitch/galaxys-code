@@ -1,0 +1,15 @@
+---
+import Values from '../../components/Values.astro'; import Process from '../../components/Process.astro'; import Cta from '../../components/Cta.astro'; import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Icon from '../../components/Icon.astro'; import { dict, langPaths, url, services, type Lang } from '../../i18n';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang }; const t = dict[lang];
+const a = t.aboutPage;
+---
+<Base lang={lang} page="hakkimizda" title={t.nav.hakkimizda} desc={a.text}>
+  <section class="page-top"><div class="wrap"><Head eyebrow={t.about.eyebrow} title={a.title} accent={a.g} text={a.text} h1 /></div></section>
+  <section class="sec tight"><div class="wrap narrow"><h2 class="scrub" data-scrub>{t.about.scrub.split(' ').map((w) => <><span>{w}</span>{' '}</>)}</h2><p class="lead" data-reveal>{t.about.text}</p></div></section>
+  <Values lang={lang} />
+  <section class="sec"><div class="wrap"><Head eyebrow={a.valuesEyebrow} title={a.valuesTitle} />
+    <div class="four">{a.values.map((v, i) => <article class="card" data-spot data-reveal style={`--d:${i * 0.07}s`}><span class="ico"><Icon name={v.i} size={24} /></span><h3 class="card-t">{v.t}</h3><p>{v.d}</p></article>)}</div>
+  </div></section>
+  <Process lang={lang} /><Cta lang={lang} />
+</Base>

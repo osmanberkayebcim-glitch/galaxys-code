@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Icon from '../../components/Icon.astro'; import { dict, langPaths, url, services, type Lang } from '../../i18n';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang }; const t = dict[lang];
+---
+<Base lang={lang} page="gizlilik" title={t.privacy.title}>
+  <section class="page-top"><div class="wrap narrow"><Head eyebrow="Galaxy’s Code" title={t.privacy.title} h1 /></div></section>
+  <section class="sec tight"><div class="wrap narrow prose">{t.privacy.secs.map(([h, p]) => <><h2>{h}</h2><p>{p}</p></>)}<p><a href={url(lang, 'iletisim')}>{t.nav.iletisim}</a></p></div></section>
+</Base>

@@ -1,0 +1,10 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content'; import Base from '../../layouts/Base.astro'; import Cta from '../../components/Cta.astro'; import { dict, url } from '../../i18n';
+export async function getStaticPaths() { return (await getCollection('blog')).map((post) => ({ params: { id: post.id }, props: { post } })); }
+const { post } = Astro.props as { post: CollectionEntry<'blog'> }; const { Content } = await render(post); const d = post.data;
+---
+<Base page="blog" alt="" title={d.title} desc={d.summary}>
+  <article><header class="page-top"><div class="wrap narrow"><a class="link back" href={url('tr', 'blog')}>← {dict.tr.blog.back}</a><p class="meta"><span class="tag">{d.category}</span><time datetime={d.date.toISOString().slice(0, 10)}>{d.date.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time><span>{d.minutes} {dict.tr.blog.min}</span></p><h1 class="title post-title">{d.title}</h1><p class="lead">{d.summary}</p></div></header>
+  <div class="wrap narrow prose"><Content /></div></article>
+  <Cta lang="tr" />
+</Base>

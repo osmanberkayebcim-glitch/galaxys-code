@@ -1,0 +1,1 @@
+{"version":"0.0.1","configurations":[{"name":"galaxy","runtimeExecutable":"npm","runtimeArgs":["run","preview","--","--port","4321"],"port":4321}]}

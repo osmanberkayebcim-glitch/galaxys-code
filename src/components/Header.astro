@@ -1,0 +1,25 @@
+---
+import Logo from './Logo.astro'; import Icon from './Icon.astro';
+import { dict, url, type Lang } from '../i18n';
+interface Props { lang: Lang; page: string; alt?: string }
+const { lang, page, alt } = Astro.props;
+const t = dict[lang];
+const links = Object.entries(t.nav);
+const cur = (k: string) => (k === page ? 'page' : undefined);
+const langs: [Lang, string, string][] = [['tr', 'TR', 'Türkçe'], ['en', 'EN', 'English']];
+---
+<header class="header" data-header>
+  <div class="bar">
+    <a class="brand" href={url(lang)} aria-label={`Galaxy's Code, ${t.home}`}><Logo id="lg-h" /></a>
+    <nav class="nav" aria-label={t.menu}>{links.map(([k, l]) => <a href={url(lang, k)} aria-current={cur(k)}>{l}</a>)}</nav>
+    <div class="bar-end">
+      <div class="lang" role="group" aria-label={t.langLabel}>{langs.map(([l, s, n]) => <a href={url(l, page === '404' ? '' : l === 'en' ? alt ?? page : page)} hreflang={l} aria-label={n} aria-current={l === lang ? 'true' : undefined}>{s}</a>)}</div>
+      <a class="btn btn-white btn-sm only-desk" href={url(lang, 'iletisim')} data-magnetic>{t.start}<Icon name="arrow" size={15} /></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label={t.menu} data-open={t.menu} data-close={t.close}><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="menu" id="menu" inert data-lenis-prevent>
+  <nav aria-label={t.menu}>{links.map(([k, l], i) => <a href={url(lang, k)} aria-current={cur(k)} style={`--i:${i}`}><small>0{i + 1}</small>{l}</a>)}</nav>
+  <a class="btn btn-grad" href={url(lang, 'iletisim')}>{t.start}<Icon name="arrow" /></a>
+</div>

@@ -1,0 +1,10 @@
+---
+import Projects from '../../components/Projects.astro'; import Planner from '../../components/Planner.astro'; import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import { dict, langPaths, type Lang } from '../../i18n';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang }; const t = dict[lang];
+---
+<Base lang={lang} page="projeler" title={t.nav.projeler} desc={t.projects.pageText}>
+  <section class="page-top"><div class="wrap"><Head eyebrow={t.projects.eyebrow} title={t.projects.title} text={t.projects.pageText} h1 /></div></section>
+  <section class="sec tight"><div class="wrap"><Projects lang={lang} level={2} /></div></section>
+  <Planner lang={lang} />
+</Base>

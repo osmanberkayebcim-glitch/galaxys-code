@@ -1,0 +1,10 @@
+---
+import Split from './Split.astro'; import Icon from './Icon.astro'; import { dict, url, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang }; const c = dict[lang].cta;
+---
+<section class="sec"><div class="wrap"><div class="cta" data-reveal>
+  <div class="cta-glow" aria-hidden="true"></div><div class="grid-bg" aria-hidden="true"></div>
+  <p class="eyebrow plain">{c.eyebrow}</p>
+  <h2 class="title" data-split><Split text={c.title} /></h2>
+  <a class="btn btn-white btn-lg" href={url(lang, 'iletisim')} data-magnetic>{c.btn}<Icon name="arrow" /></a>
+</div></div></section>
