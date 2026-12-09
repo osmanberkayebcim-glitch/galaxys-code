@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro'; import { references } from '../data/references'; import { dict, url, asset, type Lang } from '../i18n';
+const { lang, level = 3 } = Astro.props as { lang: Lang; level?: 2 | 3 };
+const r = dict[lang].refs; const H = `h${level}` as 'h2';
+---
+{references.length ? (
+  <ul class="ref-grid">{references.map((x) => { const T = x.url ? 'a' : 'div'; return (
+    <li data-reveal><T class="ref" {...(x.url ? { href: x.url, target: '_blank', rel: 'noopener' } : {})}>{x.logo ? <img src={asset(x.logo)} alt={x.name} loading="lazy" /> : <span>{x.name}</span>}</T></li>); })}
+  </ul>
+) : (
+  <div class="empty refs-empty" data-reveal>
+    <div class="slots" aria-hidden="true">{[0, 1, 2].map((i) => <div class="slot-row" style={`--dur:${50 + i * 14}s;animation-direction:${i % 2 ? 'reverse' : 'normal'}`}>{Array.from({ length: 16 }, () => <span class="slot"><i></i><b></b></span>)}</div>)}</div>
+    <div class="empty-in">
+      <span class="pill"><span class="ping"></span>{r.emptyTag}</span>
+      <H class="empty-t">{r.emptyTitle}</H><p>{r.emptyText}</p>
+      <a class="btn btn-grad" href={url(lang, 'iletisim')} data-magnetic>{r.cta}<Icon name="arrow" /></a>
+    </div>
+  </div>
+)}

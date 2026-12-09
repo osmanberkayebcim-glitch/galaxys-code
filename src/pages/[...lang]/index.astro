@@ -1,5 +1,5 @@
 ---
-import Base from '../../layouts/Base.astro'; import Galaxy from '../../components/Galaxy.astro'; import Split from '../../components/Split.astro'; import Icon from '../../components/Icon.astro'; import Head from '../../components/Head.astro'; import Services from '../../components/Services.astro'; import Projects from '../../components/Projects.astro'; import Values from '../../components/Values.astro'; import Process from '../../components/Process.astro'; import Planner from '../../components/Planner.astro'; import Posts from '../../components/Posts.astro'; import Cta from '../../components/Cta.astro';
+import Base from '../../layouts/Base.astro'; import Galaxy from '../../components/Galaxy.astro'; import Split from '../../components/Split.astro'; import Icon from '../../components/Icon.astro'; import Head from '../../components/Head.astro'; import Services from '../../components/Services.astro'; import References from '../../components/References.astro'; import Projects from '../../components/Projects.astro'; import Values from '../../components/Values.astro'; import Process from '../../components/Process.astro'; import Planner from '../../components/Planner.astro'; import Posts from '../../components/Posts.astro'; import Cta from '../../components/Cta.astro';
 import { dict, langPaths, url, type Lang } from '../../i18n';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang }; const t = dict[lang];
@@ -23,7 +23,7 @@ const code = ['<em>import</em> { idea } <em>from</em> <q>"you"</q>;', '', '<em>c
     <a class="explore" href="#kesfet">{t.hero.explore}<Icon name="down" size={16} /></a>
   </section>
 
-  <section class="wrap" id="kesfet"><dl class="stats" data-reveal>{t.stats.map((s) => <div><dt>{s.l}</dt><dd><span data-count={s.n}>{s.n}</span>{s.s}</dd></div>)}</dl></section>
+  <section class="wrap" id="kesfet"><dl class="stats" data-reveal>{t.stats.map((s) => <div><dt>{s.l}</dt><dd>{s.n > 0 && <span data-count={s.n}>{s.n}</span>}{s.s}</dd></div>)}</dl></section>
 
   <div class="marquees" aria-hidden="true">{rows.map((r, i) => <div class="marquee"><div class="track" style={`--dur:${46 + i * 8}s;animation-direction:${i ? 'reverse' : 'normal'}`}>{[0, 1, 2, 3].map(() => r.map((x) => <span class="tech">{x}</span>))}</div></div>)}</div>
 
@@ -48,6 +48,11 @@ const code = ['<em>import</em> { idea } <em>from</em> <q>"you"</q>;', '', '<em>c
   <section class="sec"><div class="wrap">
     <div class="head-row"><Head eyebrow={t.projects.eyebrow} title={t.projects.title} /><a class="btn btn-line btn-sm" href={url(lang, 'projeler')} data-reveal>{t.projects.all}<Icon name="arrow" size={15} /></a></div>
     <Projects lang={lang} limit={4} />
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="head-row"><Head eyebrow={t.refs.eyebrow} title={t.refs.title} /><a class="btn btn-line btn-sm" href={url(lang, 'referanslar')} data-reveal>{t.refs.all}<Icon name="arrow" size={15} /></a></div>
+    <References lang={lang} />
   </div></section>
 
   <Values lang={lang} /><Process lang={lang} /><Planner lang={lang} />

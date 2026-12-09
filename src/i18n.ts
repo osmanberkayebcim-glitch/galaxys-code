@@ -15,7 +15,7 @@ const tr = {
   desc: "Galaxy's Code; web, mobil, yapay zeka ve siber güvenlik alanlarında ölçeklenebilir dijital ürünler geliştiren yazılım stüdyosu.",
   tagline: 'Yazılım, Siber Güvenlik ve Yapay Zeka Stüdyosu',
   skip: 'İçeriğe geç', menu: 'Menü', close: 'Kapat', langLabel: 'Dil', home: 'ana sayfa',
-  nav: { '': 'Anasayfa', hakkimizda: 'Hakkımızda', hizmetler: 'Hizmetler', projeler: 'Projeler', blog: 'Blog', iletisim: 'İletişim' } as Record<string, string>,
+  nav: { '': 'Anasayfa', hakkimizda: 'Hakkımızda', hizmetler: 'Hizmetler', projeler: 'Projeler', referanslar: 'Referanslar', blog: 'Blog', iletisim: 'İletişim' } as Record<string, string>,
   start: 'Projeni Başlat',
   hero: {
     pill: 'Yazılım · Siber Güvenlik · Yapay Zeka',
@@ -24,8 +24,8 @@ const tr = {
     second: 'Hizmetleri Keşfet', explore: 'Keşfet',
   },
   stats: [
-    { n: 10, s: '', l: 'Uzmanlık alanı' }, { n: 4, s: '', l: 'Adımda yayına' },
-    { n: 360, s: '°', l: 'Analizden canlıya' }, { n: 1, s: '', l: 'Tek muhatap ekip' },
+    { n: 10, s: '+', l: 'Yayındaki ürün' }, { n: 10, s: '', l: 'Uzmanlık alanı' },
+    { n: 360, s: '°', l: 'Analizden canlıya' }, { n: 0, s: 'Denizli', l: 'Merkez ofis' },
   ],
   about: {
     eyebrow: 'Hakkımızda',
@@ -42,8 +42,13 @@ const tr = {
     eyebrow: 'Seçili işler', title: 'Projelerimiz', all: 'Tüm projeler',
     pageText: 'Geliştirdiğimiz ürünleri çok yakında burada sergileyeceğiz.',
     emptyTag: 'Hazırlanıyor', emptyTitle: 'Yeni projeler yörüngeye giriyor',
-    emptyText: 'Vitrinimizi özenle hazırlıyoruz. Buradaki ilk projelerden biri sizinki olabilir.',
+    emptyText: 'Vitrinimizi özenle hazırlıyoruz. Sıradaki proje sizinki olabilir.',
     cta: 'Projenizi anlatın', visit: 'Projeyi incele',
+  },
+  refs: {
+    eyebrow: 'Referanslar', title: 'Birlikte büyüdüğümüz markalar', all: 'Tüm referanslar',
+    pageText: 'Birlikte çalıştığımız markaları çok yakında burada paylaşacağız.',
+    emptyTag: 'Hazırlanıyor', emptyTitle: 'Referanslarımız çok yakında', emptyText: 'Birlikte çalıştığımız markaları burada paylaşacağız.', cta: 'Birlikte çalışalım',
   },
   vm: [
     { tag: 'Vizyonumuz', a: 'Sınırları zorlayan', g: 'kalıcı dijital ürünler', b: '', t: 'Teknolojiyi karmaşıklaştırmadan, işletmelerin yıllarca güvenle kullanacağı ürünler geliştiren ve yaptığı işin niteliğiyle anılan bir stüdyo olmak.' },
@@ -110,7 +115,7 @@ const en: typeof tr = {
   desc: "Galaxy's Code is a software studio building scalable digital products across web, mobile, AI and cyber security.",
   tagline: 'Software, Cyber Security and AI Studio',
   skip: 'Skip to content', menu: 'Menu', close: 'Close', langLabel: 'Language', home: 'home',
-  nav: { '': 'Home', hakkimizda: 'About', hizmetler: 'Services', projeler: 'Projects', iletisim: 'Contact' },
+  nav: { '': 'Home', hakkimizda: 'About', hizmetler: 'Services', projeler: 'Projects', referanslar: 'References', iletisim: 'Contact' },
   start: 'Start a Project',
   hero: {
     pill: 'Software · Cyber Security · AI',
@@ -119,8 +124,8 @@ const en: typeof tr = {
     second: 'Explore Services', explore: 'Explore',
   },
   stats: [
-    { n: 10, s: '', l: 'Areas of expertise' }, { n: 4, s: '', l: 'Steps to launch' },
-    { n: 360, s: '°', l: 'Analysis to live' }, { n: 1, s: '', l: 'Team to talk to' },
+    { n: 10, s: '+', l: 'Live products' }, { n: 10, s: '', l: 'Areas of expertise' },
+    { n: 360, s: '°', l: 'Analysis to live' }, { n: 0, s: 'Denizli', l: 'Head office' },
   ],
   about: {
     eyebrow: 'About us',
@@ -137,8 +142,13 @@ const en: typeof tr = {
     eyebrow: 'Selected work', title: 'Our projects', all: 'All projects',
     pageText: 'We will be showcasing the products we build here very soon.',
     emptyTag: 'In preparation', emptyTitle: 'New projects are entering orbit',
-    emptyText: 'We are carefully preparing our showcase. One of the first projects here could be yours.',
+    emptyText: 'We are carefully preparing our showcase. The next project could be yours.',
     cta: 'Tell us about yours', visit: 'View project',
+  },
+  refs: {
+    eyebrow: 'References', title: 'Brands we grow with', all: 'All references',
+    pageText: 'We will be sharing the brands we work with here very soon.',
+    emptyTag: 'In preparation', emptyTitle: 'Our references are coming soon', emptyText: 'We will share the brands we work with here.', cta: 'Work with us',
   },
   vm: [
     { tag: 'Our vision', a: 'Lasting products that', g: 'push the boundaries', b: '', t: 'To be a studio known for the quality of its work, building products businesses can rely on for years without making technology complicated.' },

@@ -15,6 +15,7 @@ npm run check    # tip denetimi
 | --- | --- |
 | E-posta, telefon, WhatsApp, form adresi, sosyal medya | `src/data/site.ts` |
 | Projeler (şimdilik boş) | `src/data/projects.ts` |
+| Referanslar (şimdilik boş) | `src/data/references.ts` |
 | Metinler ve hizmetler (TR/EN) | `src/i18n.ts` |
 | Blog yazıları | `src/content/blog/*.md` |
 | Renkler | `src/styles/global.css` (`:root`) |

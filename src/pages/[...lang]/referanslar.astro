@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import References from '../../components/References.astro'; import Cta from '../../components/Cta.astro';
+import { dict, langPaths, type Lang } from '../../i18n';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang }; const t = dict[lang];
+---
+<Base lang={lang} page="referanslar" title={t.nav.referanslar} desc={t.refs.pageText}>
+  <section class="page-top"><div class="wrap"><Head eyebrow={t.refs.eyebrow} title={t.refs.title} text={t.refs.pageText} h1 /></div></section>
+  <section class="sec tight"><div class="wrap"><References lang={lang} level={2} /></div></section>
+  <Cta lang={lang} />
+</Base>
