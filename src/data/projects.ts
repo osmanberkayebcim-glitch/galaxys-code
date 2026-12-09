@@ -84,7 +84,7 @@ export const projects: Project[] = [
         ],
         solution: 'Birbirine bağlı çalışan altı ana alan:',
         modules: [
-          { icon: 'phone', t: 'QR menü ve sipariş', d: 'Misafir uygulama indirmeden menüyü açar, içeriği ve alerjenleri görür, siparişini verir, garson çağırır veya hesap ister.' },
+          { icon: 'phone', t: 'QR menü ve sipariş', d: 'Misafir uygulama indirmeden menüyü açar, içeriği ve alerjenleri görür, siparişini verir ve masadan online öder.' },
           { icon: 'layers', t: 'Mutfak ekranı', d: 'Siparişler sıcak, soğuk, bar ve tatlı istasyonlarına bölünür. Geciken fişler renkle öne çıkar, hazır ürün garsona bildirilir.' },
           { icon: 'target', t: 'Garson ekranı', d: 'Telefondan masa durumu, hazır ürünler ve çağrılar. Masada sipariş alma, masa taşıma ve hesap birleştirme.' },
           { icon: 'lock', t: 'Kasa ve ödemeler', d: 'Adisyon, hesap bölme, kısmi ödeme, gerekçeli indirim ve iade, hızlı satış ve sayım farkını gösteren gün sonu.' },
@@ -98,13 +98,14 @@ export const projects: Project[] = [
             { t: 'Okut', d: 'Her masanın kendine özel QR kodu vardır; sipariş doğru masaya işlenir.' },
             { t: 'İncele', d: 'Fiyat, porsiyon, içindekiler ve alerjenler tek ekranda.' },
             { t: 'Sipariş ver', d: 'Ekstra seçer, istemediğini çıkarır, notunu yazar; sipariş mutfağa gider.' },
-            { t: 'Hesabı iste', d: 'Garsonu veya hesabı tek dokunuşla çağırır.' },
+            { t: 'Online öde', d: 'Siparişi verirken kartıyla masadan öder; dilerse hesabı isteyip kasada öder.' },
           ],
         },
         pay: {
-          title: 'Panel üzerinden ödeme',
-          text: 'Ödemeler ayrı bir programa gerek kalmadan <strong>doğrudan CosmosPos panelinden</strong> alınır. Masayı seçin, yöntemi belirleyin, tahsil edin; adisyon kapanır ve masa boşalır.',
+          title: 'Masadan online, panelden kolay ödeme',
+          text: 'Misafir, QR menüden sipariş verirken <strong>masadan kalkmadan online ödeme</strong> yapabilir. Diğer ödemeler ayrı bir programa gerek kalmadan <strong>doğrudan CosmosPos panelinden</strong> alınır. Masayı seçin, yöntemi belirleyin, tahsil edin; adisyon kapanır ve masa boşalır.',
           points: [
+            '<strong>Masadan online ödeme:</strong> Misafir sepetini onaylarken kartıyla öder; kasada beklemez, hesap istemesi gerekmez.',
             '<strong>Nakit, kart ve diğer yöntemler:</strong> Nakitte para üstü hesaplanır; kartla POS cihazından çekilen tutar adisyona işlenir.',
             '<strong>Hesap bölme:</strong> Tutar kişi sayısına bölünür veya farklı yöntemlerle parça parça ödenir.',
             '<strong>İndirim, bahşiş ve iade:</strong> Yetkiye bağlı ve gerekçesiyle kayıt altında.',
@@ -146,7 +147,7 @@ export const projects: Project[] = [
         ],
         solution: 'Six core areas that work together:',
         modules: [
-          { icon: 'phone', t: 'QR menu and ordering', d: 'Guests open the menu without an app, check ingredients and allergens, order, call a waiter or ask for the bill.' },
+          { icon: 'phone', t: 'QR menu and ordering', d: 'Guests open the menu without an app, check ingredients and allergens, order and pay online at the table.' },
           { icon: 'layers', t: 'Kitchen screen', d: 'Orders split into hot, cold, bar and dessert stations. Late tickets stand out by colour and waiters are told when food is ready.' },
           { icon: 'target', t: 'Waiter screen', d: 'Table status, ready items and calls on the phone. Take orders at the table, move tables and merge bills.' },
           { icon: 'lock', t: 'Till and payments', d: 'Checks, split bills, partial payments, reasoned discounts and refunds, quick sale and an end-of-day count.' },
@@ -160,13 +161,14 @@ export const projects: Project[] = [
             { t: 'Scan', d: 'Every table has its own QR code, so orders always reach the right table.' },
             { t: 'Browse', d: 'Price, portion, ingredients and allergens on one screen.' },
             { t: 'Order', d: 'Pick extras, leave out ingredients, add a note; the order goes to the kitchen.' },
-            { t: 'Ask for the bill', d: 'Call the waiter or the bill with one tap.' },
+            { t: 'Pay online', d: 'Pay by card at the table while ordering, or ask for the bill and pay at the till.' },
           ],
         },
         pay: {
-          title: 'Payments from the panel',
-          text: 'Payments are taken <strong>directly in the CosmosPos panel</strong>, with no separate software. Pick the table, choose the method and collect; the check closes and the table is freed.',
+          title: 'Pay online at the table or at the till',
+          text: 'Guests can <strong>pay online without leaving the table</strong> while ordering from the QR menu. Other payments are taken <strong>directly in the CosmosPos panel</strong>, with no separate software. Pick the table, choose the method and collect; the check closes and the table is freed.',
           points: [
+            '<strong>Online payment at the table:</strong> Guests pay by card as they confirm the order, with no queue and no bill to ask for.',
             '<strong>Cash, card and other methods:</strong> Change is calculated for cash, and card amounts charged on the POS device are recorded on the check.',
             '<strong>Split bills:</strong> Divide the total by guests or pay in parts with different methods.',
             '<strong>Discounts, tips and refunds:</strong> Permission based and recorded with a reason.',
