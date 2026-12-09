@@ -5,7 +5,7 @@ interface Props { lang: Lang; page: string; alt?: string }
 const { lang, page, alt } = Astro.props;
 const t = dict[lang];
 const links = Object.entries(t.nav);
-const cur = (k: string) => (k === page ? 'page' : undefined);
+const cur = (k: string) => (k === page.split('/')[0] ? 'page' : undefined);
 const langs: [Lang, string, string][] = [['tr', 'TR', 'Türkçe'], ['en', 'EN', 'English']];
 ---
 <header class="header" data-header>

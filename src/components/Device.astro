@@ -1,0 +1,15 @@
+---
+/** Tarayıcı penceresi; `mobile` verilirse sağ alt köşeye telefon yerleşir. */
+import { asset } from '../i18n';
+interface Props { slug: string; label: string; desktop: string; alt: string; mobile?: string; sizes?: string; eager?: boolean; morph?: boolean }
+const { slug, label, desktop, alt, mobile, sizes = '(max-width: 1280px) 94vw, 1200px', eager, morph } = Astro.props;
+const src = (n: string) => asset(`projeler/${slug}/${n}.webp`);
+const loading = eager ? 'eager' : 'lazy';
+---
+<div class:list={['device', mobile && 'duo']} style={morph ? `view-transition-name:proj-${slug}` : undefined}>
+  <div class="win">
+    <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>{label}</span></div>
+    <img src={src(desktop)} srcset={`${src(`${desktop}-sm`)} 800w, ${src(desktop)} 1440w`} sizes={sizes} width="1440" height="900" alt={alt} loading={loading} decoding="async" />
+  </div>
+  {mobile && <div class="phone" aria-hidden="true"><img src={src(mobile)} width="520" height="1127" alt="" loading={loading} decoding="async" /></div>}
+</div>

@@ -1,0 +1,46 @@
+---
+import Base from '../../../layouts/Base.astro'; import Device from '../../../components/Device.astro'; import Icon from '../../../components/Icon.astro'; import Split from '../../../components/Split.astro'; import Head from '../../../components/Head.astro'; import Cta from '../../../components/Cta.astro';
+import { dict, langPaths, url, asset, type Lang } from '../../../i18n'; import { projects, type Project } from '../../../data/projects';
+export const getStaticPaths = () => langPaths().flatMap(({ params, props }) => projects.map((x) => ({ params: { ...params, slug: x.slug }, props: { ...props, x } })));
+const { lang, x } = Astro.props as { lang: Lang; x: Project };
+const t = dict[lang].projects; const d = t.detail; const c = x.content[lang];
+const facts = [[d.category, x.category[lang]], [d.client, x.client[lang]], [d.role, x.role[lang]], [d.platform, x.platform[lang]]];
+const i = projects.indexOf(x); const next = projects.length > 1 ? projects[(i + 1) % projects.length] : undefined;
+---
+<Base lang={lang} page={`projeler/${x.slug}`} title={x.name} desc={x.summary[lang]}>
+  <section class="page-top"><div class="wrap">
+    <a class="link back" href={url(lang, 'projeler')} style="display:inline-flex">← {d.back}</a>
+    <div class="case-top">
+      <div><p class="eyebrow" data-reveal>{x.category[lang]}</p><h1 class="title title-xl" data-split><Split text={x.name} /></h1><p class="lead" data-reveal style="--d:.15s">{x.tagline[lang]}</p></div>
+      <dl class="facts" data-reveal>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </div>
+    <Device slug={x.slug} label={x.label} desktop={x.cover.desktop} mobile={x.cover.mobile} alt={x.cover.alt[lang]} eager morph />
+  </div></section>
+
+  <section class="sec"><div class="wrap case">
+    <aside class="case-side">
+      <p class="mono-o">{d.summary}</p>
+      <p class="case-sum">{x.summary[lang]}</p>
+      {x.url ? <a class="btn btn-white" href={x.url} target="_blank" rel="noopener">{t.visit}<Icon name="arrow" size={16} /></a> : <a class="btn btn-white" href={url(lang, 'iletisim')}>{d.demo}<Icon name="arrow" size={16} /></a>}
+    </aside>
+    <div class="prose">
+      <p set:html={c.intro} />
+      <h2>{d.need}</h2>{c.need.map((p) => <p>{p}</p>)}
+      <h2>{d.solution}</h2><p>{c.solution}</p>
+      <div class="mods">{c.modules.map((m) => <div class="card" data-spot><Icon name={m.icon} size={24} /><h3>{m.t}</h3><p>{m.d}</p></div>)}</div>
+      <h2>{d.flow}</h2><ol class="flow">{c.flow.map((f) => <li><strong>{f.t}</strong>{f.d}</li>)}</ol>
+      <h2>{d.security}</h2><ul>{c.security.map((s) => <li set:html={s} />)}</ul>
+      <h2>{d.tech}</h2><ul class="tags">{x.tech.map((s) => <li>{s}</li>)}</ul>
+      <h2>{d.result}</h2><p>{c.result}</p>
+    </div>
+  </div></section>
+
+  <section class="sec tight"><div class="wrap">
+    <Head eyebrow={d.screens} title={d.mobile} text={d.mobileText} />
+    <div class="phones">{x.mobile.map((s, n) => <figure data-reveal style={`--d:${n * .1}s`}><div class="phone"><img src={asset(`projeler/${x.slug}/${s.src}.webp`)} width="520" height="1127" alt={s.alt[lang]} loading="lazy" decoding="async" /></div><figcaption>{s.caption[lang]}</figcaption></figure>)}</div>
+    <div class="shots">{x.desktop.map((s) => <figure data-reveal><Device slug={x.slug} label={x.label} desktop={s.src} alt={s.alt[lang]} sizes="(max-width: 719px) 94vw, 590px" /><figcaption>{s.caption[lang]}</figcaption></figure>)}</div>
+    <p class="shot-note">{d.note}</p>
+    {next && <p style="margin-top:48px"><a class="link" href={url(lang, `projeler/${next.slug}`)}>{next.name}<Icon name="right" size={16} /></a></p>}
+  </div></section>
+  <Cta lang={lang} />
+</Base>

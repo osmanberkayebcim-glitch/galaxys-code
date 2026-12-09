@@ -40,10 +40,11 @@ const tr = {
   },
   projects: {
     eyebrow: 'Seçili işler', title: 'Projelerimiz', all: 'Tüm projeler',
-    pageText: 'Geliştirdiğimiz ürünleri çok yakında burada sergileyeceğiz.',
+    pageText: 'Fikirden yayına kadar tasarladığımız ve geliştirdiğimiz ürünler.',
     emptyTag: 'Hazırlanıyor', emptyTitle: 'Yeni projeler yörüngeye giriyor',
     emptyText: 'Vitrinimizi özenle hazırlıyoruz. Sıradaki proje sizinki olabilir.',
-    cta: 'Projenizi anlatın', visit: 'Projeyi incele',
+    cta: 'Projenizi anlatın', visit: 'Siteyi ziyaret et',
+    detail: { back: 'Tüm projeler', category: 'Kategori', client: 'Kimler için', role: 'Rolümüz', platform: 'Platform', summary: 'Özet', need: 'İhtiyaç', solution: 'Çözüm', flow: 'Nasıl işliyor', security: 'Altyapı ve güvenlik', result: 'Sonuç', tech: 'Teknolojiler', screens: 'Ekran görüntüleri', mobile: 'Cebinizde de aynı deneyim', mobileText: 'Misafir ve garson ekranları önce telefon için tasarlandı; uygulama indirmeden tarayıcıda çalışır.', demo: 'Demo talep edin', note: 'Ekranlar demo verisiyle hazırlanmıştır.' },
   },
   refs: {
     eyebrow: 'Referanslar', title: 'Birlikte büyüdüğümüz markalar', all: 'Tüm referanslar',
@@ -140,10 +141,11 @@ const en: typeof tr = {
   },
   projects: {
     eyebrow: 'Selected work', title: 'Our projects', all: 'All projects',
-    pageText: 'We will be showcasing the products we build here very soon.',
+    pageText: 'Products we designed and built, from idea to launch.',
     emptyTag: 'In preparation', emptyTitle: 'New projects are entering orbit',
     emptyText: 'We are carefully preparing our showcase. The next project could be yours.',
-    cta: 'Tell us about yours', visit: 'View project',
+    cta: 'Tell us about yours', visit: 'Visit site',
+    detail: { back: 'All projects', category: 'Category', client: 'Built for', role: 'Our role', platform: 'Platform', summary: 'Summary', need: 'The need', solution: 'The solution', flow: 'How it works', security: 'Infrastructure and security', result: 'The result', tech: 'Technologies', screens: 'Screenshots', mobile: 'The same experience on mobile', mobileText: 'Guest and waiter screens were designed for phones first and run in the browser, with no app to install.', demo: 'Request a demo', note: 'Screens show demo data. The interface is in Turkish.' },
   },
   refs: {
     eyebrow: 'References', title: 'Brands we grow with', all: 'All references',

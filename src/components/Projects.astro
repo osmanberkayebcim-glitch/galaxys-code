@@ -1,14 +1,17 @@
 ---
-import Icon from './Icon.astro'; import { projects } from '../data/projects'; import { dict, url, asset, type Lang } from '../i18n';
+import Icon from './Icon.astro'; import Device from './Device.astro'; import { projects } from '../data/projects'; import { dict, url, asset, type Lang } from '../i18n';
 const { lang, limit, level = 3 } = Astro.props as { lang: Lang; limit?: number; level?: 2 | 3 };
 const p = dict[lang].projects; const list = projects.slice(0, limit); const H = `h${level}` as 'h2';
+const no = (n: number) => String(n).padStart(2, '0');
 ---
 {list.length ? (
-  <div class="proj-grid">{list.map((x) => (
+  <div class:list={['proj-grid', list.length === 1 && 'solo']}>{list.map((x, i) => (
     <article class="proj" data-reveal>
-      <div class="win"><div class="win-bar"><i></i><i></i><i></i>{x.url && <span>{x.url.replace(/^https?:\/\//, '')}</span>}</div>{x.image && <img src={asset(x.image)} alt={x.name} loading="lazy" />}</div>
-      <p class="mono-o">{x.category}</p><H class="card-t">{x.name}</H><p class="dim">{x.summary[lang]}</p>
-      {x.url && <a class="link" href={x.url} target="_blank" rel="noopener">{p.visit}<Icon name="arrow" size={15} /></a>}
+      <Device slug={x.slug} label={x.label} desktop={x.cover.desktop} mobile={x.cover.mobile} alt={x.cover.alt[lang]} sizes={list.length === 1 ? undefined : '(max-width: 719px) 94vw, 590px'} morph />
+      <div class="proj-foot">
+        <div><p class="mono-o">{no(i + 1)} / {no(projects.length)} · {x.category[lang]}</p><H class="proj-t"><a href={url(lang, `projeler/${x.slug}`)}>{x.name}</a></H><p class="dim">{x.summary[lang]}</p></div>
+        <span class="go" aria-hidden="true"><Icon name="arrow" size={22} /></span>
+      </div>
     </article>))}
   </div>
 ) : (
